@@ -1,35 +1,64 @@
 # sap-for-agents-plugin
 
-ZCode 插件 —— 为 AI 原生 SAP 网关 [**sap-for-agents**](https://github.com/Jack-Liang/sap-for-agents) 提供 Agent 技能封装(SKILL + 端点参考文档)。
+**sap-for-agents** 网关的 Agent Skill 封装 —— 面向任意支持 [Agent Skills](https://agentskills.io)(SKILL.md)开放标准的 AI 编程工具:ZCode、Claude Code、Codex CLI、OpenCode、Cursor、Gemini CLI、WorkBuddy 等。
 
-安装本插件后,AI 编程助手即学会如何操作 sap-for-agents 网关:搜索/检视/调用任意 SAP RFC & BAPI 函数模块、读透明表数据、ST22 转储分诊、**创建/修改/激活 ABAP 对象**(prog/class/intf/func/CDS/DDIC)、跑 ABAP Unit(含覆盖率)与 ATC 质量检查、管理 CTS 传输请求、包导入导出等。
+安装本 skill 后,AI 编程助手即学会如何操作 [sap-for-agents](https://github.com/Jack-Liang/sap-for-agents) 网关:搜索/检视/调用任意 SAP RFC & BAPI 函数模块、读透明表数据、ST22 转储分诊、**创建/修改/激活 ABAP 对象**(prog/class/intf/func/CDS/DDIC)、跑 ABAP Unit(含覆盖率)与 ATC 质量检查、管理 CTS 传输请求、包导入导出等。
 
-> 插件只包含**面向 AI 的技能文档**(`skills/sap-for-agents/`),不含网关本体——REST 服务、MCP 服务器与全部实现在 [sap-for-agents](https://github.com/Jack-Liang/sap-for-agents) 仓库,需另行运行。
+> 本仓库只包含**面向 AI 的技能文档**(`sap-for-agents/skills/`),不含网关本体——REST 服务、MCP 服务器与全部实现在 [sap-for-agents](https://github.com/Jack-Liang/sap-for-agents) 仓库,需另行运行。仓库根目录附带 ZCode marketplace 清单(`marketplace.json`),方便 ZCode 用户一键安装;其他工具走下方通用安装方式即可。
 
 ## 前置要求
 
-- 运行中的 sap-for-agents 网关(默认 `http://127.0.0.1:3000`)。插件文档基于网关 v0.24 编写,在 v0.26 上实测主要流程兼容;实时接口以运行中网关的 `/agents.md` 为准。
-- ZCode(插件使用 `.zcode-plugin/plugin.json` 清单,面向 ZCode 插件体系)。
+- 运行中的 sap-for-agents 网关(默认 `http://127.0.0.1:3000`)。skill 文档基于网关 v0.24 编写,在 v0.26 上实测主要流程兼容;SKILL 内置了实时文档自动刷新逻辑,以运行中网关的 `/agents.md` 为准。
+- 任意支持 Agent Skills 的 AI 编程工具(SKILL.md + name/description frontmatter 标准格式)。
 
 ## 安装
 
-**方式一:作为 marketplace 添加**(推荐)——把本仓库添加为 ZCode marketplace(repo: `Jack-Liang/sap-for-agents-plugin`,根目录即 `marketplace.json`),然后安装其中的 `sap-for-agents` 插件。
+### 通用方式(任何工具)
 
-**方式二:手动安装**——`git clone` 本仓库后,把 `sap-for-agents/` 目录复制进你的本地 marketplace 目录,并在其 `marketplace.json` 的 `plugins` 数组中注册(格式参考本仓库根部的 `marketplace.json`)。
+```bash
+git clone https://github.com/Jack-Liang/sap-for-agents-plugin.git
+```
+
+把其中的 skill 目录复制(或**软链**,推荐)到所用工具的 skills 目录:
+
+| 工具 | skills 目录 |
+|------|-------------|
+| ZCode(手动方式) | `~/.agents/skills/` 或 `~/.zcode/skills/` |
+| Claude Code | `~/.claude/skills/` |
+| Codex CLI | `~/.codex/skills/` |
+| OpenCode | `~/.opencode/skills/` |
+| WorkBuddy | `~/.workbuddy/skills/` |
+| Cursor / Gemini CLI / Windsurf 等 | 各自 skills 约定路径 |
+
+软链一份真源、多工具共享:
+
+```bash
+SKILL_SRC=/path/to/sap-for-agents-plugin/sap-for-agents/skills/sap-for-agents
+ln -s "$SKILL_SRC" ~/.claude/skills/sap-for-agents
+ln -s "$SKILL_SRC" ~/.workbuddy/skills/sap-for-agents
+```
+
+更新 = 在本仓库 `git pull`,所有软链它的工具立即生效。
+
+### ZCode:marketplace 一键
+
+根目录 `marketplace.json` 即 ZCode marketplace 清单——把本仓库添加为 ZCode marketplace(repo: `Jack-Liang/sap-for-agents-plugin`),安装其中的 `sap-for-agents` 插件,后续在 ZCode 里更新插件完成升级。
 
 ## 目录结构
 
 ```
-marketplace.json            # marketplace 清单(插件名/版本/描述)
+marketplace.json                    # ZCode marketplace 清单(仅 ZCode 安装方式使用)
 sap-for-agents/
-├── .zcode-plugin/plugin.json
-└── skills/sap-for-agents/
-    ├── SKILL.md                     # AI 入口:网关发现、鉴权判定、端点总览、工作流
+├── .zcode-plugin/plugin.json       # ZCode 插件清单(仅 ZCode 安装方式使用)
+└── skills/sap-for-agents/          # 标准 Agent Skill(所有工具共用)
+    ├── SKILL.md                     # AI 入口:网关发现、鉴权判定、端点总览、工作流、学习沉淀
     └── references/
         ├── setup-and-admin.md       # 网关安装引导、多系统配置、运行期管理
-        ├── api-endpoints.md         # 全端点参考:RFC/BAPI、读表、dump、ADT、测试、CTS
-        └── code-write.md            # ABAP 对象写编排:锁→写→激活、replace/PUT 语义、响应解析、816 语法限制
+        ├── api-endpoints.md         # 全端点参考 + 实战坑
+        └── code-write.md            # ABAP 对象写编排、响应解析、816 语法限制
 ```
+
+> SKILL 的实时文档缓存在 `~/.zcode/sap-for-agents/`——这是网关的状态目录约定,与所用编程工具无关,各工具共享同一份缓存。
 
 ## 版本
 
