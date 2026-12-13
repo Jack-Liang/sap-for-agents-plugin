@@ -33,8 +33,9 @@ sap-for-agents/
 
 ## 版本
 
-当前 **0.2.1**(2026-12-13)。插件版本与网关版本独立演进;变更主要跟随网关端点与实测踩坑沉淀。
+当前 **0.2.2**(2026-12-13)。插件版本与网关版本独立演进;变更主要跟随网关端点与实测踩坑沉淀。
 
+- **0.2.2** — SKILL.md 新增「网关不可达时」(探活失败 → 指引安装,不在 skill 层自动装网关)与「学习沉淀」(registry / `$CACHE/learned.md` / 回流上游,三层防插件更新丢失);吸收早期实战沉淀 `sap-rfc-gateway` skill 的 5 条坑(DATA_BUFFER_EXCEEDED、shell WHERE 引号、X-structure、DDIC 对透明表、localhost 走 curl);约束 #5 补 return_table 键缺席;插件源指向本仓库
 - **0.2.1** — 文档补充:aUnit/ATC 响应字段解析(`programs[].test_classes[].methods[]`、`messageTitle`)、「816 保存扫描器的语法限制」节(RETURNING 全类型化、`IS BOUND` 操作数表达式、对象依赖创建顺序);示例传输号泛化
 - **0.2.0 及更早** — 随本地 marketplace 迭代,历史变更见 git
 

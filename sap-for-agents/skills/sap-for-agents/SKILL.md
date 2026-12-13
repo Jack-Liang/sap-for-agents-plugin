@@ -30,7 +30,15 @@ fi
 
 - 版本未变或网关不可达(VER 为空)时不动缓存;命中缓存直接读 `$CACHE/agents.md`,不重复下载。
 - **优先级**:`$CACHE/agents.md`(当前网关版本)> `references/` 快照。快照没覆盖的端点、或与 agents.md 有出入的细节,一律以 agents.md 为准;快照只当入门导读。
-- 想更新**插件本身**(SKILL.md/references 快照):改 workspace 源码 → bump `plugin.json` 版本 → 插件市场手动更新安装。
+- 想更新**插件本身**(SKILL.md/references 快照):源码在 https://github.com/Jack-Liang/sap-for-agents-plugin —— 改源码、升版本,随所用工具的插件安装/更新机制进行。
+
+## 网关不可达时
+
+`GET /api/version` 或 `/health` 探活失败(连接拒绝/超时)= 网关未运行:
+
+1. 告知用户"网关未运行",并指向网关仓库 README「快速开始」安装/启动:https://github.com/Jack-Liang/sap-for-agents ;
+2. **不要在 skill 层自动安装或编译网关**——Rust 工具链、NWRFC SDK 属重副作用操作,装不装、怎么装由用户决定;
+3. 网关可达但未配置 SAP 系统 → 走 `references/setup-and-admin.md` 的 `/api/setup` 引导流程。
 
 ## 标准工作流(六步)
 
@@ -58,13 +66,21 @@ curl -X POST $BASE/api/rfc -H "Content-Type: application/json" \
 
 > 不要跳过第 2 步直接调用 —— SAP 参数名大小写敏感且必须全大写,类型(CHAR/INT/BCD…)决定传值方式。先检视接口可避免 90% 的参数错误。
 
+## 学习沉淀(跨会话、防插件更新丢失)
+
+实战中发现的新坑/新行为,按层级沉淀,**不要写进插件安装目录**(插件更新按版本化目录换装,目录内改动会被搁浅):
+
+1. **API 级**(某函数的坑点/示例/别名):写入网关注册表 `POST /api/registry` —— 服务端持久,工作流第 0 步自动读到;
+2. **文档级**(端点行为、快照没覆盖的细节):追加到 `$CACHE/learned.md`(即 `~/.zcode/sap-for-agents/learned.md`,插件更新永不触碰该目录);每次读快照前先叠加此文件;
+3. **回流**:验证确实重要的发现 → 在插件仓库提 issue/PR,进下一版基线。
+
 ## 关键约束(必读)
 
 1. **参数名必须全大写**:JSON 里也一样(`USERNAME`,不是 `username`)。唯一例外:flat 端点 `/api/invokes/{alias}` 的请求体键大小写不敏感。
 2. **先检视接口再调用**:不要猜参数名/类型,用第 2 步确认。
 3. CHAR 传字符串,INT 传数字;BCD/INT8/二进制用类型标记:值写 `{"type":"BCD","value":"123.45"}`、`{"type":"BYTES","value":"<base64>"}`。
 4. **写 BAPI 成功后必须调 `BAPI_TRANSACTION_COMMIT`**,否则改动不生效。
-5. **检查 RETURN**:BAPI 通常不抛 HTTP 错误,而是 RETURN 表里 `TYPE=E`;`"read_return":true` 自动带出。
+5. **检查 RETURN**:BAPI 通常不抛 HTTP 错误,而是 RETURN 表里 `TYPE=E`;`"read_return":true` 自动带出。注意 `return_table` 为空时**整个键可能缺席**——先判键再读,别假设空数组。
 6. HTTP 状态码语义化:4xx 是调用方问题,5xx 是 SAP/网络问题;按响应体的 `error.code` + `error.key`(如 `FU_NOT_FOUND` / `RATE_LIMITED`)精确分支。
 7. 单次调用默认 60s 超时(返回 504);`/api/rfc` 请求体可传 `timeout_secs` 放宽(批量 BAPI、大表查询)。
 8. **激活失败不是 HTTP 错误**:写端点成功保存但激活失败时返回 HTTP 200 + `activated.success=false` + `problems[]`("Line N: text")——必须检查 `activated`,改源码重试。
@@ -75,7 +91,7 @@ curl -X POST $BASE/api/rfc -H "Content-Type: application/json" \
 
 ## 参考文件(按场景查阅)
 
-> 快照时点:网关 v0.24.0(插件 0.2.0)。最新端点一律以 `~/.zcode/sap-for-agents/agents.md` 为准(见「版本自动更新」)。
+> 快照时点:网关 v0.24.0(插件 0.2.2)。最新端点一律以 `~/.zcode/sap-for-agents/agents.md` 为准(见「版本自动更新」)。
 
 | 场景 | 文件 |
 |------|------|

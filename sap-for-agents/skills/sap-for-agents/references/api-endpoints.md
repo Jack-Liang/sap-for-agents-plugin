@@ -183,6 +183,15 @@ curl -X POST $BASE/api/rfc -H "Content-Type: application/json" \
 
 > ⚠️ **表/结构输出默认按字符串读。** 要保留数值语义就给字段加 `"auto":true`,服务端按 DDIC 真类型选 getter(INT/FLOAT/INT8/BYTE)。
 
+### 直调 RFC_READ_TABLE 与 shell 实战坑(2026-12 吸收自早期实战技能)
+
+- **宽表触发 `DATA_BUFFER_EXCEEDED`**:RFC_READ_TABLE 的 WA 缓冲上限 512 字节,直调宽表(如 USR02)带全部列必炸——用 `table_inputs.FIELDS` 收窄到需要的列;或改走 `POST /api/table/read` 封装(见端点速查表)。
+- **WHERE 单引号被 shell 吃掉**:shell 内联 `-d '...BNAME = '\''U9001'\''...'` 会被转义搅乱,报 `OPTION_NOT_VALID`——把 JSON 写入文件再 `curl -d @file.json`。
+- **X-structure 更新模式**:BAPI 的 CHANGE 类函数用 `LOGONDATAX.CLASS = 'X'` 表示"该字段要更新",真值放 `LOGONDATA`;漏掉 X 标志则改动不生效。
+- **DDIC 端点对透明表可能 `NOT_FOUND`**:`/api/ddic/type/{name}` 对 STRUCTURE(如 BAPIRET2)可靠,透明表(如 MARA)取决于系统配置。
+- **连通性冒烟**:`RFC_SYSTEM_INFO`(scalar `FQHN` 给完整主机名)或 `STFC_CONNECTION` 一发即知通不通。
+- **WebFetch 类工具对 localhost 通常不可用**:访问 `127.0.0.1` 一律走 Bash curl,不走网页抓取工具。
+
 ## 7. ADT REST 代理
 
 `ANY /api/adt/{path}` 透明代理 SAP 的 **ADT REST API**(`/sap/bc/adt/**`,Eclipse 用的同一套)。网关持凭据、自动处理写方法的 CSRF token:

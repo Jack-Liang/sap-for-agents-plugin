@@ -4,7 +4,7 @@
     {
       "name": "sap-for-agents",
       "source": "./sap-for-agents",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "description": "Drive the sap-for-agents HTTP gateway: search/inspect/invoke SAP RFC & BAPI function modules, read transparent tables, triage ABAP short dumps, and create/modify ABAP objects.",
       "displayName": "SAP for Agents",
       "displayName_i18n": {
