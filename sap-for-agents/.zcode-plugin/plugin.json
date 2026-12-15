@@ -1,9 +1,0 @@
-{
-  "name": "sap-for-agents",
-  "version": "0.3.0",
-  "description": "Drive the sap-for-agents HTTP gateway: search/inspect/invoke SAP RFC & BAPI function modules, read transparent tables & DDIC types, triage ABAP short dumps, create/modify/activate ABAP objects, run ABAP snippets/AUnit/ATC/CTS, export & import packages or single objects abapGit-style, sync SAP packages with a git repo, install thin plugins, navigate code (where-used/outline/hierarchy/versions), and remote-debug ABAP.",
-  "author": {
-    "name": "Jack"
-  },
-  "skills": "./skills"
-}

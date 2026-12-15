@@ -23,12 +23,11 @@ gateway_version: 0.26.0
 
 ## 版本自愈（每次会话自检）
 
-`references/` 是随插件打包的静态快照；网关内嵌的 `/agents.md` 才是实时文档。每次会话先自检版本，变了就刷缓存——技能知识自动跟随网关演进：
+`references/` 是随 skill 打包的静态快照；网关内嵌的 `/agents.md` 才是实时文档。每次会话先自检版本，变了就刷缓存——技能知识自动跟随网关演进：
 
 ```bash
 BASE=${SAP_GATEWAY_URL:-http://127.0.0.1:3000}
 CACHE="${SAP_SKILL_CACHE:-$HOME/.sap-for-agents}"
-[ -f "$CACHE/gateway-version" ] || { [ -f "$HOME/.zcode/sap-for-agents/gateway-version" ] && CACHE="$HOME/.zcode/sap-for-agents"; }  # 兼容 0.2.x 旧路径
 VER=$(curl -s --max-time 5 "$BASE/api/version" | grep -o '"version":"[^"]*"' | tail -1 | cut -d'"' -f4)
 if [ -n "$VER" ] && [ "$VER" != "$(cat "$CACHE/gateway-version" 2>/dev/null)" ]; then
   mkdir -p "$CACHE"
@@ -60,8 +59,8 @@ fi
 
 ## 经验回写（自进化）
 
-- **公共经验**（任何部署都可能踩）：在插件仓库 `references/learned.md` 末尾追加，提 PR 进下一版基线。
-- **个人/环境经验**（特定系统、补丁级、一次性事故）：追加到 `$CACHE/learned.md`（默认 `~/.sap-for-agents/learned.md`），**不要写进插件安装目录**——插件按版本化目录换装，目录内改动会被搁浅。
+- **公共经验**（任何部署都可能踩）：在本仓库 `skills/sap-for-agents/references/learned.md` 末尾追加，提 PR 进下一版基线。
+- **个人/环境经验**（特定系统、补丁级、一次性事故）：追加到 `$CACHE/learned.md`（默认 `~/.sap-for-agents/learned.md`），**不要写进 skill 安装目录**——skill 更新时按目录整体换装（复制覆盖或软链重建），目录内改动会被搁浅。
 - 两端都只追加、不改已有条目；格式见 `references/learned.md` 头部。
 
 ## Standard workflow（六步）
@@ -140,7 +139,7 @@ ADT 类任务（写码 / 测试 / 导航 / 调试）走另一条主线：**meta 
 
 ## 参考文件（按场景查阅）
 
-> 快照时点：网关 **v0.26.0**（插件 0.3.0）。最新端点一律以 `$CACHE/agents.md` 或 `GET $BASE/agents.md` 为准。
+> 快照时点：网关 **v0.26.0**（skill 0.4.0）。最新端点一律以 `$CACHE/agents.md` 或 `GET $BASE/agents.md` 为准。
 
 | 场景 | 文件 |
 |------|------|
@@ -156,6 +155,6 @@ ADT 类任务（写码 / 测试 / 导航 / 调试）走另一条主线：**meta 
 
 网关自带完整说明书：`GET $BASE/agents.md`（英文，随二进制内嵌）；中文版见仓库 `AGENTS.zh-CN.md`。v0.26 起仓库 README 瘦身，深入章节拆到 `docs/`（英文单语：ARCHITECTURE / CONFIGURATION / DEPLOYMENT / EXAMPLES / PLUGINS / RELEASING）；瘦插件 ABI 见仓库根 `CONTRIBUTING-PLUGINS.md`。
 
-## 更新插件本身
+## 更新本 Skill
 
-插件源码：https://github.com/Jack-Liang/sap-for-agents-plugin —— 改 `SKILL.md` / `references/`、升版本，随所用工具的插件安装/更新机制生效。本仓库只分发文档，不含网关代码。
+skill 源码：https://github.com/Jack-Liang/sap-for-agents-skills —— 改 `SKILL.md` / `references/`、升版本。安装侧：复制安装的重新复制一次 `skills/sap-for-agents/` 即可；软链安装的在本仓库 `git pull` 即自动生效。本仓库只分发文档，不含网关代码。

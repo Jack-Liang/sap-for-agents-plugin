@@ -1,8 +1,8 @@
 # learned.md — 实测经验库（append-only）
 
-本文件是**公共基线**，随插件分发，只放"任何部署都可能踩到"的通用经验。
+本文件是**公共基线**，随 skill 分发，只放"任何部署都可能踩到"的通用经验。
 **个人/环境相关**的踩坑（具体系统、特定补丁级、一次性事故）写到
-`$HOME/.sap-for-agents/learned.md`（可用 `SAP_SKILL_CACHE` 覆盖该目录）——那份不随插件更新丢失，且优先级高于本文件。
+`$HOME/.sap-for-agents/learned.md`（可用 `SAP_SKILL_CACHE` 覆盖该目录）——那份不随 skill 更新丢失，且优先级高于本文件。
 
 ## 用法
 
