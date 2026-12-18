@@ -154,7 +154,7 @@ curl -X POST http://127.0.0.1:3000/api/objects/activate/sweep -H "Content-Type: 
 
 ## ⑪ MCP 镜像
 
-MCP 客户端（`POST /mcp`，Streamable HTTP 无状态）可用同一套能力的工具版：
-`search_functions` / `get_function_interface` / `get_function_doc` / `invoke_rfc` / `read_function_source` / `read_program_source` / `get_ddic_type` / `get_ddic_field` / `read_table` / `list_dumps` / `get_dump_detail` / `where_used` / `write_source` / `edit_code` / `create_object` / `delete_object` / `syntax_check` / `list_registry_apis` / `get_gateway_info` / `debug_manage` / `debug_inspect` / `navigate_object`（`action`: where_used/outline/hierarchy/context/versions/version_source）/ `batch_activate` / `format_abap`。
+MCP 客户端（`POST /mcp`，Streamable HTTP 无状态；协议协商白名单 2025-03-26 / 2025-06-18——不受支持的请求版本回落 2025-06-18，2025-06-18 起 `tools/call` 成功结果在 text 之外同带 `structuredContent`，按 `MCP-Protocol-Version` 请求头逐请求判定，头缺失宽松向前）可用同一套能力的工具版：
+`search_functions` / `get_function_interface` / `get_function_doc` / `invoke_rfc` / `read_function_source` / `read_program_source` / `get_ddic_type` / `get_ddic_field` / `read_table` / `list_dumps` / `get_dump_detail` / `where_used` / `write_source` / `edit_code` / `create_object` / `delete_object` / `syntax_check` / `list_registry_apis` / `get_gateway_info` / `debug_manage` / `debug_inspect` / `navigate_object`（`action`: where_used/outline/hierarchy/context/versions/version_source）/ `batch_activate` / `format_abap` / `repo_manage` / `repo_sync`（见 repos_plugins_api.md），以及开发闭环与探索七件：`run_abap`（read_only 拦——临时类创建即写）/ `run_aunit`（恒为解析后 JSON，junit4/raw 仅 REST）/ `run_atc` / `cts_manage`（`action`: create/list/get/update/release/delete；写动作遵守 read_only）/ `objects_search` / `grep_source` / `read_table_osql`。
 
 MCP 工具的 `system` 参数缺省 = 默认系统；`invoke_rfc` 支持 `retry:false` 防写 BAPI 双执行。

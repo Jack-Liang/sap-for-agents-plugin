@@ -71,8 +71,9 @@ skills/
 
 ## 版本
 
-当前 **0.4.0**(2026-12-15)。skill 版本与网关版本独立演进;变更主要跟随网关端点与实测踩坑沉淀。
+当前 **0.4.1**(2026-12-18)。skill 版本与网关版本独立演进;变更主要跟随网关端点与实测踩坑沉淀。
 
+- **0.4.1** — 快照追平网关 v0.27.0(待发布,主干先行)的 MCP 面:协议协商升级 2025-03-26/2025-06-18 双版本(2025-06-18 起 tools/call 带 structuredContent,按 MCP-Protocol-Version 头逐请求判定;不再盲目回显客户端版本),MCP 工具补齐开发闭环七件 run_abap / run_aunit / run_atc / cts_manage / objects_search / grep_source / read_table_osql(agentops_api.md ⑪)。
 - **0.4.0** — 去除编辑器插件封装(删除 marketplace 清单与 plugin 清单),仓库改为纯 Agent Skills 布局(`skills/sap-for-agents/`);新增通用安装脚本 `install.sh`;SKILL.md 移除旧缓存路径兼容与插件更新机制,改为「更新本 Skill」(git pull + 重新复制/软链)
 - **0.3.0** — 快照追平网关 **v0.26.0**(原 v0.24.0),references 由 3 份重组为 7 份:新增 `repos_plugins_api.md`(abapGit 仓库六端点 + SAP 侧桥安装 + 瘦插件)、`agentops_api.md`(abap run / aunit / atc / cts / 导航 / `activate/sweep`)、`debugger_api.md`(远程调试)、`config_api.md`(setup / auth 块 / OAuth / 多系统);`objects_api.md` 补单对象 `/api/export/object` 与 `/api/import/object`、meta 的 `lock_probe_degraded`;`gateway_api.md` 补 `/api/systems` 的 `abapgit` / `bridge` 字段。SKILL.md 规则扩到 22 条(repo 凭据与冲突纪律、`activate/sweep` 收尾),自愈缓存目录迁到 `~/.sap-for-agents/`(兼容更早的旧缓存路径),经验库拆公共基线(`references/learned.md`)+ 个人(`$CACHE/learned.md`)
 - **0.2.2** — SKILL.md 新增「网关不可达时」(探活失败 → 指引安装,不在 skill 层自动装网关)与「学习沉淀」(registry / `$CACHE/learned.md` / 回流上游,三层防 skill 更新丢失);吸收早期实战沉淀 `sap-rfc-gateway` skill 的 5 条坑(DATA_BUFFER_EXCEEDED、shell WHERE 引号、X-structure、DDIC 对透明表、localhost 走 curl);约束 #5 补 return_table 键缺席;skill 源指向本仓库

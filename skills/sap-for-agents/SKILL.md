@@ -1,7 +1,7 @@
 ---
 name: sap-for-agents
 description: 通过 sap-for-agents REST 网关操作 SAP 系统——搜索、检视、调用 RFC/BAPI 函数模块；读透明表与 DDIC 类型；分析 ST22 short dump；创建/修改/删除 ABAP 对象（prog、class、intf、func、fugr、CDS、RAP BDEF/SRVD/SRVB、MSAG、DDIC 表/结构/域/数据元素/表类型）；跑 ABAP 片段、ABAP Unit、ATC、CTS 传输请求；abapGit 风格导出/导入包与单对象、把 SAP 包接到 git（repos list/add/status/pull/push/delete）、装或调用瘦插件；代码导航（where-used / outline / hierarchy / 版本历史 / 上下文打包 / 跨对象 grep）；远程调试 ABAP；运行期配置网关（系统 CRUD、热设置、auth 块、OAuth）。当用户要求操作 SAP、查询 SAP 数据、调用 BAPI、排查 dump、读写 ABAP 代码、跑 AUnit/ATC/传输、远程调试，或提到 sap-for-agents / rust_sap_rfc / localhost:3000 / SAP 网关时使用。Operate SAP over HTTP via the sap-for-agents gateway (RFC/BAPI invoke, table read, ST22 dump triage, ABAP code editing, code navigation, remote debugging).
-gateway_version: 0.26.0
+gateway_version: 0.27.0
 ---
 
 # sap-for-agents：SAP NWRFC → REST 网关
